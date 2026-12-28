@@ -89,3 +89,12 @@ $showMap = $bUseMap;?>
 		<span itemprop="name"><?=$arSite["NAME"];?></span>
 	</div>
 </div>
+<div class="maxwidth-theme">
+	<div class="row flexbox clearfix">
+		<div class="col-md-6 col-xs-12">
+			<?$APPLICATION->IncludeFile(SITE_DIR."include/contacts-site-reqizites.php", Array(), Array("MODE" => "html", "TEMPLATE" => "include_area.php", "NAME" => "Реквизиты"));?>
+		</div>
+		<div class="col-md-6 col-xs-12"></div>
+	</div>
+	
+</div>

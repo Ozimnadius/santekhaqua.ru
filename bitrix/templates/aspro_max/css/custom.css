@@ -326,3 +326,25 @@
         background-size: 24px 24px;
     }
 }
+.requisites-contacts {
+    padding: 40px;
+    margin: 30px 0;
+}
+.requisites-contacts h2 {
+    text-align: center;
+}
+@media (max-width: 480px) {
+#mobileheader .logo {
+    max-width: 122px;
+}
+}
+@media (max-width: 395px) {
+#mobileheader .logo {
+    max-width: 105px;
+}
+}
+@media (max-width: 374.98px) {
+    #mobileheader .hdr-m__messengers {
+        display: none;
+    }
+}
