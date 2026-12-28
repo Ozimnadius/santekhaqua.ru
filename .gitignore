@@ -1,8 +1,23 @@
-# Служебное IDE и Claude Code: в git только правила, .htaccess, документы и скрипты `/kit:server`
+# В Git из .claude хранится только защита доступа .htaccess.
+# Локальные навыки Битрикса для Claude и Codex сохраняются вне Git.
 /.idea/
 /.claude/*
-!/.claude/CLAUDE.md
 !/.claude/.htaccess
+/.agents/skills/
+
+# Личные файлы агентов в корне: заметки Claude и переопределение правил Codex - у каждого свои
+/CLAUDE.local.md
+/AGENTS.override.md
+
+# Рабочие файлы kit - только локально: снимки /kit:visual (из-под админа), входящие ответы, отметка /kit:sync,
+# временные файлы и параметры этой машины. Журнал, документы и скрипты /kit:server в .kit - в git.
+/.kit/visual/
+/.kit/inbox.jsonl
+/.kit/prod.json
+/.kit/tmp/
+/.kit/local.md
+/.kit/skills-state.json
+/.kit/update-state.json
 
 # Служебные папки superpowers: визуальный помощник и git worktree
 /.superpowers/
@@ -12,7 +27,7 @@
 /kit-exec.php
 
 # Ядро и загрузки Битрикса (секреты — в bitrix/.settings_extra.php); материалы задачи — в upload/docs/
-# /bitrix/* (а не /bitrix/): рабочие папки в bitrix/ можно вернуть в git исключениями «!» — их пишет /kit:project-init
+# /bitrix/* (а не /bitrix/): рабочие папки в bitrix/ можно вернуть в git исключениями «!» — их пишет /kit:init
 /bitrix/*
 # Рабочие папки в bitrix/ — в git (правят прямо там)
 !/bitrix/templates/
@@ -31,8 +46,3 @@
 
 # Резервные копии обновлений
 *.back*
-
-# Служебные файлы kit - только локально: снимки /kit:visual, входящие ответы, отметка /kit:sync
-/.kit/visual/
-/.kit/inbox.jsonl
-/.kit/prod.json
