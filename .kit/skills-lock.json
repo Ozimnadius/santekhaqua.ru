@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "hashAlgorithm": "sha256-tree-v1",
+  "sources": [
+    {
+      "id": "bxmaximum/bitrix-framework-skills",
+      "url": "https://github.com/bxmaximum/bitrix-framework-skills.git",
+      "commit": "c3ba9e333d667ee00a738cba56fee01567f70e6a"
+    },
+    {
+      "id": "bitrix-tools/best-practice",
+      "url": "https://github.com/bitrix-tools/best-practice.git",
+      "commit": "00c15e69a99954ae62770205fb7bb426cf9ff0bd"
+    }
+  ],
+  "items": [
+    {
+      "kind": "downloaded",
+      "name": "bitrix-background-jobs",
+      "path": "skills/bitrix-background-jobs",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "87c3bc687e865e902e2e9722ee03fe9bd251a3b68176e711ec4aba5e55aed94b"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-bizproc",
+      "path": "skills/bitrix-bizproc",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "46801a1fc00be4b0a21437fe49d63ac7ecb56d3e9ae507bb24020d3776a375b0"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-caching",
+      "path": "skills/bitrix-caching",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "83c4d0296e140cf9756870ff3061c469a4708043cf3d1fa930d2ef8f913bf2d0"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-catalog",
+      "path": "skills/bitrix-catalog",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "06b4dbc257c22d976a06b855f36ca58f668cdc1d8ddf8273a4aa563f97ff7439"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-cms-basics",
+      "path": "skills/bitrix-cms-basics",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "31fdb005391de48191548b81c2f69cf714c4f63f1cf4b2d5b992140945dd5a82"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-components",
+      "path": "skills/bitrix-components",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "33d734091eb4340e7db2043fd274e43436d99ef0f5fddaad0de9ab438194d682"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-console-commands",
+      "path": "skills/bitrix-console-commands",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "6f99052fb4d264cabb32f8ccd7f911e26b0f0843ab28a065fcf5750535e5837e"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-controllers",
+      "path": "skills/bitrix-controllers",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "0c808070e76513f676297d568af477c1aa5a5d93512440cfeb72fcf8191aa928"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-database",
+      "path": "skills/bitrix-database",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "854d5f3949bc79ca7196c7c6f3ac779039ae507479efb69a19c44e1988d02b19"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-datetime",
+      "path": "skills/bitrix-datetime",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "90f8f0f38bdb450ac41b059fc97635fc83b88490713a7054b90ef6979d080258"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-documentgenerator",
+      "path": "skills/bitrix-documentgenerator",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "3968f28ca1057e0ab5fdd717507d27224d237ef2240cbe769a3245a1cd1edaf6"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-env-docker",
+      "path": "skills/bitrix-env-docker",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "5c0dd2ff1be5a717169f88506c4d8d6682c637f6ebcdddfb6d1ec2c2c0e39f37"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-env",
+      "path": "skills/bitrix-env",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "3248ce3b4c2ad1801b370152552ca1cbc7f75c5a71d4f765028fb3e6664197d3"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-events",
+      "path": "skills/bitrix-events",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "a084848f366f3ccb457e982eb301f518354abf6e5d3d07fdb7c46d8c8e8f28dd"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-extensions",
+      "path": "skills/bitrix-extensions",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "c9bc2b9f6c549b3d94887dff4b9a162a8f11ea0d58797a165609227c93496ad7"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-files",
+      "path": "skills/bitrix-files",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "9d79fa4a0f5145f90321a6e0a82b41abb5b702ace60d7f07bb1f82cd20920c33"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-framework",
+      "path": "skills/bitrix-framework",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "0aebff92076073cfff8bdac4f97038071a9de66616efaba21b1c78a0208f391c"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-highloadblock",
+      "path": "skills/bitrix-highloadblock",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "5996062c79a695209cc0fe77b86d682393e62c03c7779ec32774c176032f6933"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-http-client",
+      "path": "skills/bitrix-http-client",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "15e85add8c9048522c41e8d37d8f6498603f8a0648e0984e20ceda43361b162b"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-iblocks",
+      "path": "skills/bitrix-iblocks",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "f4039d6167d1adadb4e25d6162a4cc8f84fe0e056bbd9cc993abd3908221ba53"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-landing",
+      "path": "skills/bitrix-landing",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "1c5d5e9011d961622b42442b8d29541f92c1c93461d320bb1f24d965ddb2a737"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-localization",
+      "path": "skills/bitrix-localization",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "d3174812ae94b8c5695cc535e36e64424a4f313a7dbbfb5276360eeb64a4b802"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-logger",
+      "path": "skills/bitrix-logger",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "06fd5f7d849ecbc3e2caa207ff7e4d2b9efe03aa9b447f14e993ac6d25b21dd6"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-mail",
+      "path": "skills/bitrix-mail",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "0f4798cbc878adddabd713462bd6272555e2c4f695ca0b86413b5bcf011c35f3"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-modules",
+      "path": "skills/bitrix-modules",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "da24337a6ccc46faeffd257a585fc09883e642517758c6039ae67208e48a867f"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-orm",
+      "path": "skills/bitrix-orm",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "8b469ea8c38d2b79379910cdaae834a2274f034f8c3ab8e8d5eba30c7a0cab86"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-performance",
+      "path": "skills/bitrix-performance",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "877b30aae5be66329431ed50e02028f168d1b4c9113194b9bb754e1cd7ae7a59"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-postgresql",
+      "path": "skills/bitrix-postgresql",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "b52d1c373e413feb06bcc7cc7fbf00a50b52b4d17d15fc14d3228d6b1791378b"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-project-structure",
+      "path": "skills/bitrix-project-structure",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "f34f4dc0226b3e2bd5cf3537b94f35ca048985518b58b851fb9d63b02928ab5d"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-pull",
+      "path": "skills/bitrix-pull",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "4cc11bb935b14a539878b2b5082adc758b59967794139c37be167241d06270b7"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-request-response",
+      "path": "skills/bitrix-request-response",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "ff94a2207f00781bf7f96678062f2623c57f7c56c45cfe7a822b251f0881babd"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-rest",
+      "path": "skills/bitrix-rest",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "0d73e242fb4d827ee1d74fbb47742e22a40e0e3435c53b04e954fce5ae83136d"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-result-and-errors",
+      "path": "skills/bitrix-result-and-errors",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "4a1ecbce717cff322d43b09c5e7a04808b4eebd0f787eee073e9e63452d0e79e"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-routing",
+      "path": "skills/bitrix-routing",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "a612f945a184f2a85b19fb6b877b621969389c3d67236de76771ba636f0641ca"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-sale",
+      "path": "skills/bitrix-sale",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "4698302b55087af14dd98e2f16d0503224af38f34a7d9dc6be2ca98a1a88cf48"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-search",
+      "path": "skills/bitrix-search",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "0fec9a6cac34bb8b6afa517d39aa53e816f14e8335593859c5c8c9078f023521"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-security",
+      "path": "skills/bitrix-security",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "1cbaad2e0d379f841edebd8e0a182c904182ab89967446b8b514c9bd856b7c24"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-seo",
+      "path": "skills/bitrix-seo",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "92893d5da51a1c078dae81c03cbf9bf40a6e4b3e8ed6051ddc7c9511d3a62443"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-service-locator",
+      "path": "skills/bitrix-service-locator",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "4e7195660305c96c1448e95280cca5bd765fc1029d656faa9f6e35e9216cc65f"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-sessions",
+      "path": "skills/bitrix-sessions",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "3347e6e3feacf0f929729108f831e0ae326a9bf82002d3b675e9346c27acb2de"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-settings",
+      "path": "skills/bitrix-settings",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "e79ab43d27b3cfd55283fca99e8a37a9aea077ef38bc8ca3ed9c622b9c18981e"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-sprint-migration",
+      "path": "skills/bitrix-sprint-migration",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "ab1ae5bc987651e605f2883370803f0042875a7c15a5841e12758311bdf463d0"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-storage",
+      "path": "skills/bitrix-storage",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "ae5818c733ca50af446e6320e70b8eb064fe930f47fa22b35d560258255c2842"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-ui",
+      "path": "skills/bitrix-ui",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "71e71783d34d287badf713b010f4e8105d17a4b1ca3291b9554521d5e8786713"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-validation",
+      "path": "skills/bitrix-validation",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "4f8bbeb6732067bf173b3eb38f6b1bea9da1c81e393595807a6c45677cb167ba"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-visualeditor",
+      "path": "skills/bitrix-visualeditor",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "e5aafbf1da2a9c928c76c089056b2d514e754c9143f8217ff09afed64cdc7ab2"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-vue",
+      "path": "skills/bitrix-vue",
+      "sourceId": "bxmaximum/bitrix-framework-skills",
+      "sha256": "14ee1f501f930bb84320f14d94ca129c742b97b78fae42f22aae43a084d627f5"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-best-practice-core",
+      "path": "skills/bitrix-best-practice-core",
+      "sourceId": "bitrix-tools/best-practice",
+      "sha256": "d4711e9fc0a785f74ecbd579658969d3f38c17bda249dfdff78bab1b4430dbec"
+    },
+    {
+      "kind": "downloaded",
+      "name": "bitrix-best-practice-sql",
+      "path": "skills/bitrix-best-practice-sql",
+      "sourceId": "bitrix-tools/best-practice",
+      "sha256": "8179df40892e5d261fe80764307b7cfeef2b3cfe76c588806327710078a5ad38"
+    }
+  ]
+}
