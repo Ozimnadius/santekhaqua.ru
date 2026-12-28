@@ -54,13 +54,13 @@
 - SSH дев: —
 - PHP на сервере: /opt/php82/bin/php
 - PHP: C:\OSPanel\modules\PHP-8.2\php.exe
-- Журнал: .claude/docs/progress.md
-- План выкладки: .claude/docs/deploy-prod.md
+- Журнал: .kit/progress.md
+- План выкладки: .kit/deploy-prod.md
 - ID шага: N.M (например 0.3, 2.1)
-- Не выкладывать: .idea, .git, .claude, .gitignore
+- Не выкладывать: .idea, .git, .claude, .gitignore, .kit
 - Документы на сервере: да
 - Не коммитить: bitrix/ (кроме bitrix/templates/aspro_max, bitrix/templates/aspro_max_mail), upload/ (кроме upload/docs/), *.back*
 - Секреты: —
 - Удалённый репозиторий: origin
 - Система Мэтта: нет
-- Версия kit: 3.4.2
+- Версия kit: 5.0.1
