@@ -10,7 +10,7 @@
 
 ## Окружение
 
-- **Локально:** `C:\OSPanel\home\santekhaqua.server`. В проекте — публичная часть сайта и шаблоны `bitrix/templates/aspro_max`, `bitrix/templates/aspro_max_mail`; ядра `bitrix/` (остальное) и `upload/` нет. Windows, PowerShell.
+- **Локально:** `C:\OSPanel\home\santekhaqua.ru`. В проекте — публичная часть сайта и шаблоны `bitrix/templates/aspro_max`, `bitrix/templates/aspro_max_mail`; ядра `bitrix/` (остальное) и `upload/` нет. Windows, PowerShell.
 - **Сервер:** прод — https://santekhaqua.ru, PHP 8.2.35; шаги идут на прод и проверяются там.
 - **Работа на сервере:** SSH — `ssh santekhaqua`, папка сайта `/var/www/user1867/data/www/santekhaqua.ru`, PHP CLI `/opt/php82/bin/php` (команда `php` на сервере — 5.4, не она); `/kit:server` работает по SSH, файл `kit-exec.php` — запасной путь.
 - **Выкладка:** Claude по SSH: правки шага заливает `/kit:step-done` после просмотра (скрипт `ssh-deploy.js` — всё, что изменилось с последней заливки, и удаления), затем проверка на сервере и коммит; автозаливка PhpStorm выключена — иначе файлы уедут дважды.
