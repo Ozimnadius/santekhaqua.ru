@@ -5,22 +5,46 @@ ErrorDocument 404 /404.php
   Options +FollowSymLinks
   RewriteEngine On
 
-# редирект com
-RewriteCond %{HTTP_HOST} santekhaqua.com
-RewriteRule (.*) https://santekhaqua.ru/$1 [R=301,L]
-# //
-RewriteCond %{THE_REQUEST} //
-# //
-RewriteRule .* /$0 [R=301,L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([^.]+)(?<!/)$ /$1/ [R=301,L]
-# www
-RewriteCond %{HTTP_HOST}  ^www\.(.*)  [NC]
-RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
-# https
-RewriteCond %{HTTP:X-Forwarded-Port} !443
-RewriteRule .* https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
+  # Исходный путь без параметров. Внутренние подстановки Битрикса не обрабатываем.
+  RewriteCond %{ENV:SA_PATH} ^$
+  RewriteCond %{IS_SUBREQ} =false
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?santekhaqua\.(?:ru|com)$ [NC]
+  RewriteCond %{THE_REQUEST} ^\S+\s+(/[^?#\s]*)[?\s]
+  RewriteRule ^ - [E=SA_PATH:%1]
+
+  # Только просмотр публичных страниц. Неизвестные параметры оставляем приложению.
+  RewriteCond %{ENV:SA_PATH} !^$
+  RewriteCond %{ENV:SA_PATH} !(?:^|/)~
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+  RewriteCond %{HTTP:Authorization} ^$
+  RewriteCond %{HTTP:X-Requested-With} ^$
+  RewriteCond %{QUERY_STRING} ^(?:(?:utm_[a-z0-9_]+|yclid|gclid|_openstat|PAGEN_[0-9]+|display|sort|order|linerow|year|from|name|x)=[^&;]*(?:&|$))*$ [NC]
+  RewriteRule ^(?:index\.php|(?:catalog|company|contacts|gallery|projects|help)(?:/.*)?)?$ - [E=SA_PUBLIC:1]
+
+  # Каждый проход сокращает путь до исчезновения двойных слешей. Параметры не трогаем.
+  RewriteCond %{ENV:SA_PUBLIC} =1
+  RewriteCond %{ENV:SA_PATH} ^(.*?)//+(.*)$
+  RewriteRule ^ - [E=SA_PATH:%1/%2,E=SA_REDIRECT:1,N]
+
+  # Только 11 прямых запросов. При DirectoryIndex исходный путь заканчивается слешем.
+  RewriteCond %{ENV:SA_PUBLIC} =1
+  RewriteCond %{ENV:SA_PATH} ^(/(?:(?:catalog|company|contacts(?:/stores)?|gallery|projects|help(?:/delivery|/payment|/warranty)?)/)?)index\.php$
+  RewriteRule ^ - [E=SA_PATH:%1,E=SA_REDIRECT:1]
+
+  # Добавляем слеш до mod_dir и до передачи виртуального адреса Битриксу.
+  RewriteCond %{ENV:SA_PUBLIC} =1
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteCond %{ENV:SA_PATH} ^(/[^.]*[^./])$
+  RewriteRule ^ - [E=SA_PATH:%1/,E=SA_REDIRECT:1]
+
+  # Nginx задаёт порт. Для служебных путей меняются только домен и протокол.
+  RewriteCond %{ENV:SA_PATH} !^$
+  RewriteCond %{ENV:SA_REDIRECT} =1 [OR]
+  RewriteCond %{HTTP_HOST} !^santekhaqua\.ru$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Port} !^443$
+  RewriteRule ^ https://santekhaqua.ru%{ENV:SA_PATH} [R=301,L,NE]
 			
 	# ASPRO_ROBOTS Serve robots.txt with robots.php only if the latter exists
 	RewriteCond %{REQUEST_FILENAME} robots.txt
