@@ -4,6 +4,8 @@ CHTTP::SetStatus("404 Not Found");
 @define("ERROR_404","Y");
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Страница не найдена");
+$APPLICATION->SetPageProperty("title", "Ошибка 404. Страница не найдена | SANTEHAQUA");
+$APPLICATION->SetPageProperty("description", "Страница не найдена. Проверьте адрес или перейдите на главную страницу магазина сантехники SANTEHAQUA.");
 ?>
 <style>.right_block.wide_, .right_block.wide_N{float:none !important;width:100% !important;}.top-block-wrapper{display: none;}</style>
 <div class="maxwidth-theme">

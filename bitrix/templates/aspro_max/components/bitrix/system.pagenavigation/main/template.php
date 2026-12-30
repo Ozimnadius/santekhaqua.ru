@@ -1,4 +1,14 @@
 <?$this->setFrameMode(true);?>
+<?php
+$catalogSection = $component->getParent();
+$mainCatalogPager = ($catalogSection->arParams['SA_MAIN_PAGER'] ?? null) === 'Y'
+	&& (int)$arResult['NavNum'] === 1;
+if ($mainCatalogPager) {
+	// Число страниц нужно и при отсутствии ссылок, и при следующем попадании в кеш.
+	$catalogSection->arResult['SA_PAGE_COUNT'] = (int)$arResult['NavPageCount'];
+	$catalogSection->setResultCacheKeys(['SA_PAGE_COUNT']);
+}
+?>
 <?if($arResult["NavPageCount"] > 1):?>
 	<?
 	if($arResult["NavQueryString"])
@@ -27,7 +37,7 @@
 	if($arResult["NavPageNomer"] == 1){
 		$bPrevDisabled = true;
 	}
-	elseif($arResult["NavPageNomer"] < $arResult["NavPageCount"]){
+	else{
 		$bPrevDisabled = false;
 	}
 	if($arResult["NavPageNomer"] == $arResult["NavPageCount"]){
@@ -45,7 +55,7 @@
 	<?global $APPLICATION;?>
 	<?
 	$bHasPage = (isset($_GET['PAGEN_'.$arResult["NavNum"]]) && $_GET['PAGEN_'.$arResult["NavNum"]]);
-	if($bHasPage)
+	if(!$mainCatalogPager && $bHasPage)
 	{
 		if($_GET['PAGEN_'.$arResult["NavNum"]] == 1 && !isset($_GET['q']))
 		{
@@ -65,7 +75,7 @@
 		<div class="nums">
 			<ul class="flex-direction-nav">
 				<?if(!$bPrevDisabled):?>
-					<?$page = ( $bHasPage ? ($arResult["NavPageNomer"]-1 == 1 ? '' : $arResult["NavPageNomer"]-1) : '' );
+					<?$page = ( $mainCatalogPager || $bHasPage ? ($arResult["NavPageNomer"]-1 == 1 ? '' : $arResult["NavPageNomer"]-1) : '' );
 					$url = ($page ? '?'.$strNavQueryString.'PAGEN_'.$arResult["NavNum"].'='.$page : $strNavQueryStringFull);?>
 					<li class="flex-nav-prev colored_theme_hover_text">
 						<a href="<?=$arResult["sUrlPath"]?><?=$url?>" class="flex-prev">
@@ -96,7 +106,7 @@
 			<?while($arResult["nStartPage"] <= $arResult["nEndPage"]):?>
 				<?if($arResult["nStartPage"] == $arResult["NavPageNomer"]):?>
 					<span class="cur"><?=$arResult["nStartPage"]?></span>
-				<?elseif($arResult["nStartPage"] == 1 && $arResult["bSavePage"] == false):?>
+				<?elseif($arResult["nStartPage"] == 1 && ($mainCatalogPager || !$arResult["bSavePage"])):?>
 					<a href="<?=$arResult["sUrlPath"]?><?=$strNavQueryStringFull?>" class="dark_link"><?=$arResult["nStartPage"]?></a>
 				<?else:?>
 					<a href="<?=$arResult["sUrlPath"]?>?<?=$strNavQueryString?>PAGEN_<?=$arResult["NavNum"]?>=<?=$arResult["nStartPage"]?>" class="dark_link"><?=$arResult["nStartPage"]?></a>

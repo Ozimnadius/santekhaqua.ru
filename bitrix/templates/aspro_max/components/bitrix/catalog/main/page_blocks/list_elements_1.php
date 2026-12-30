@@ -358,10 +358,11 @@ if(isset($isAjaxFilter) && $isAjaxFilter == "Y")
 				$SMART_FILTER_SORT = $arSort;
 				?>
 
-				<?$APPLICATION->IncludeComponent(
+				<?$catalogPageResult = $APPLICATION->IncludeComponent(
 					"bitrix:catalog.section",
 					$template,
 					Array(
+						"SA_MAIN_PAGER" => "Y",
 						"USE_REGION" => ($arRegion ? "Y" : "N"),
 						"STORES" => $arParams['STORES'],
 						"SHOW_BIG_BLOCK" => 'N',
@@ -502,7 +503,7 @@ if(isset($isAjaxFilter) && $isAjaxFilter == "Y")
                         'PAGER_BASE_LINK' => TSolution\CacheableUrl::get(),
                         'PAGER_BASE_LINK_ENABLE' => 'Y',
 
-					), $component, array("HIDE_ICONS" => $isAjax)
+					), $component, array("HIDE_ICONS" => $isAjax), true
 				);?>
 
 				<!--noindex-->
@@ -523,6 +524,12 @@ if(isset($isAjaxFilter) && $isAjaxFilter == "Y")
 				</div>
 				<?$frame->end();?>
 			<?}?>
+			<?php
+			if (isset($catalogPageResult['SA_PAGE_COUNT'])) {
+				\Santekhaqua\CatalogPagination::check((int)$catalogPageResult['SA_PAGE_COUNT']);
+			}
+			unset($catalogPageResult);
+			?>
 
 
 <?else:?>

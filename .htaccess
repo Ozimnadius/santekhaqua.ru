@@ -39,6 +39,26 @@ ErrorDocument 404 /404.php
   RewriteCond %{ENV:SA_PATH} ^(/[^.]*[^./])$
   RewriteRule ^ - [E=SA_PATH:%1/,E=SA_REDIRECT:1]
 
+  # Только совмещённый переход: Apache исправил путь или требуется смена домена/HTTPS.
+  # Номер удаляет Битрикс после проверки раздела или активной подборки.
+  RewriteCond %{ENV:SA_PUBLIC} =1
+  RewriteCond %{HTTP:BX-Ajax} ^$
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteCond %{ENV:SA_PATH} ^/catalog/.+
+  RewriteCond %{QUERY_STRING} (?:^|&)PAGEN_1=1(?:&|$)
+  RewriteCond %{QUERY_STRING} !(?:^|&)PAGEN_[0-9]+=[^&]*&(?:[^&]+&)*PAGEN_[0-9]+= [NC]
+  RewriteCond %{ENV:SA_REDIRECT} =1 [OR]
+  RewriteCond %{HTTP_HOST} !^santekhaqua\.ru$ [NC,OR]
+  RewriteCond %{HTTP:X-Forwarded-Port} !^443$ [OR]
+  RewriteCond %{ENV:SA_PATH} /filter/[^/]+/apply$
+  RewriteRule ^catalog/ - [E=SA_CATALOG_FIRST:%{ENV:SA_PATH}]
+
+  # Флаг устанавливается отдельно до внутренней подстановки.
+  RewriteCond %{ENV:SA_CATALOG_FIRST} !^$
+  RewriteRule ^catalog/ /catalog/index.php [END]
+
   # Nginx задаёт порт. Для служебных путей меняются только домен и протокол.
   RewriteCond %{ENV:SA_PATH} !^$
   RewriteCond %{ENV:SA_REDIRECT} =1 [OR]

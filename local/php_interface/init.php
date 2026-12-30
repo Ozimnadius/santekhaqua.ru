@@ -3,6 +3,13 @@
 
 \Bitrix\Main\Loader::registerNamespace('Santekhaqua', dirname(__DIR__) . '/lib/Santekhaqua');
 
+// Флаг внутренней подстановки Apache, а не параметр, переданный посетителем.
+if (isset($_SERVER['REDIRECT_SA_CATALOG_FIRST']) || isset($_SERVER['SA_CATALOG_FIRST'])) {
+    \Bitrix\Main\EventManager::getInstance()->addEventHandlerCompatible(
+        'main', 'OnBeforeProlog', [\Santekhaqua\CatalogFirstPageRedirect::class, 'onBeforeProlog']
+    );
+}
+
 // Аспро «Максимум» 2.7.1: поля для Max нет — добавляем «Max» в раздел «Социальные сети» настроек решения,
 // сразу после Telegram. Значение (ссылка на профиль Max) хранится как обычная настройка сайта SOCIAL_MAX,
 // выводит его шаблон bitrix/templates/aspro_max/components/aspro/social.info.max/.default.
