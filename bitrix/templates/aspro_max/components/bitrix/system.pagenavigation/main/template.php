@@ -6,7 +6,8 @@ $mainCatalogPager = ($catalogSection->arParams['SA_MAIN_PAGER'] ?? null) === 'Y'
 if ($mainCatalogPager) {
 	// Число страниц нужно и при отсутствии ссылок, и при следующем попадании в кеш.
 	$catalogSection->arResult['SA_PAGE_COUNT'] = (int)$arResult['NavPageCount'];
-	$catalogSection->setResultCacheKeys(['SA_PAGE_COUNT']);
+	$catalogSection->arResult['SA_CURRENT_PAGE'] = (int)$arResult['NavPageNomer'];
+	$catalogSection->setResultCacheKeys(['SA_PAGE_COUNT', 'SA_CURRENT_PAGE']);
 }
 ?>
 <?if($arResult["NavPageCount"] > 1):?>
@@ -83,7 +84,9 @@ if ($mainCatalogPager) {
 						</a>
 					</li>
 					<link rel="prev" href="<?=$arResult["sUrlPath"].$url?>" />
-					<link rel="canonical" href="<?=$arResult["sUrlPath"]?>" />
+					<?if(!$mainCatalogPager || ($catalogSection->arParams['SA_PAGE_CANONICAL'] ?? 'N') !== 'Y'):?>
+						<link rel="canonical" href="<?=$arResult["sUrlPath"]?>" />
+					<?endif;?>
 				<?endif;?>
 				<?if(!$bNextDisabled):?>
 					<li class="flex-nav-next colored_theme_hover_text">

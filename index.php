@@ -4,5 +4,6 @@ $APPLICATION->SetPageProperty("keywords", "сантехника, заказат�
 $APPLICATION->SetPageProperty("title", "SANTEHAQUA за сантехникой - к нам!");
 $APPLICATION->SetPageProperty("viewed_show", "Y");
 $APPLICATION->SetTitle("SANTEHAQUA");
+\Santekhaqua\CatalogCanonical::root('/');
 ?>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

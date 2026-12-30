@@ -356,6 +356,7 @@ if(isset($isAjaxFilter) && $isAjaxFilter == "Y")
 					$arParams['ELEMENT_SORT_FIELD2'] => $arParams['ELEMENT_SORT_ORDER2'],
 				);
 				$SMART_FILTER_SORT = $arSort;
+				$catalogCanonical = \Santekhaqua\CatalogCanonical::section(!empty($arSeoItem['ID']), (array)($SMART_FILTER_FILTER ?? []));
 				?>
 
 				<?$catalogPageResult = $APPLICATION->IncludeComponent(
@@ -363,6 +364,7 @@ if(isset($isAjaxFilter) && $isAjaxFilter == "Y")
 					$template,
 					Array(
 						"SA_MAIN_PAGER" => "Y",
+						"SA_PAGE_CANONICAL" => ($catalogCanonical !== null || $isAjax === 'Y' || !empty($isAjaxFilter)) ? 'Y' : 'N',
 						"USE_REGION" => ($arRegion ? "Y" : "N"),
 						"STORES" => $arParams['STORES'],
 						"SHOW_BIG_BLOCK" => 'N',
@@ -527,12 +529,19 @@ if(isset($isAjaxFilter) && $isAjaxFilter == "Y")
 			<?php
 			if (isset($catalogPageResult['SA_PAGE_COUNT'])) {
 				\Santekhaqua\CatalogPagination::check((int)$catalogPageResult['SA_PAGE_COUNT']);
+				$catalogCanonical?->apply((int)$catalogPageResult['SA_PAGE_COUNT'], (int)($catalogPageResult['SA_CURRENT_PAGE'] ?? 0));
 			}
-			unset($catalogPageResult);
+			unset($catalogPageResult, $catalogCanonical);
 			?>
 
 
 <?else:?>
+	<?php
+	// У раздела с одними подразделами нет компонента списка и его навигации.
+	if ($section && $iSectionsCount && empty($arResult['VARIABLES']['SMART_FILTER_PATH'])) {
+		\Santekhaqua\CatalogCanonical::section(false, [])?->apply();
+	}
+	?>
 	<?if(!$iSectionsCount):?>
 		<div class="no_goods">
 			<div class="no_products">

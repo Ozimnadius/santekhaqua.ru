@@ -1,6 +1,7 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
 <?$this->setFrameMode(true);?>
 <?global $arTheme, $APPLICATION, $arSectionFilter;?>
+<?\Santekhaqua\CatalogCanonical::root('/catalog/');?>
 <?$APPLICATION->AddViewContent('right_block_class', 'catalog_page ');?>
 
 <?$arSectionFilter = array('IBLOCK_ID' => $arParams['IBLOCK_ID']);
