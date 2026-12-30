@@ -1,6 +1,8 @@
 <?php
 // Свои обработчики сайта santekhaqua.ru. Ядро и модули Аспро не правим.
 
+\Bitrix\Main\Loader::registerNamespace('Santekhaqua', dirname(__DIR__) . '/lib/Santekhaqua');
+
 // Аспро «Максимум» 2.7.1: поля для Max нет — добавляем «Max» в раздел «Социальные сети» настроек решения,
 // сразу после Telegram. Значение (ссылка на профиль Max) хранится как обычная настройка сайта SOCIAL_MAX,
 // выводит его шаблон bitrix/templates/aspro_max/components/aspro/social.info.max/.default.

@@ -25,6 +25,7 @@
 | 2.0а | 2026-11-02 | точка отсчёта заливки — совпадают с сервером по md5 8: bitrix/templates/aspro_max_mail/.styles.php, bitrix/templates/aspro_max_mail/description.php, bitrix/templates/aspro_max_mail/footer.php, bitrix/templates/aspro_max_mail/header.php, bitrix/templates/aspro_max_mail/lang/en/description.php, bitrix/templates/aspro_max_mail/lang/ru/description.php, bitrix/templates/aspro_max_mail/styles.css, bitrix/templates/aspro_max_mail/template_styles.css (ssh-deploy.js --md5, не заливались) | | md5 с сервером совпали (ssh-deploy.js --md5) |
 | 3.3 | 2026-12-28 | залито 1: yandex_8e57e2fdfd9746ef.html (ssh-deploy.js, md5 сверен) | | Оба размера экрана, HTTP 200 и точное совпадение содержимого. Яндекс подтвердил роль владельца HTTPS 28.12.2026. Сохранить файл для повторных проверок прав. |
 | 4.4 | 2026-12-28 | залито 1: .htaccess (ssh-deploy.js, md5 сверен) | | 28.12 около 16:50 мск. SHA-256 совпал с локальной версией. 65 ответов, 11 прямых дублей с одним 301, пять страниц и проверочные файлы на 1440 и 390, контрольные 404 и штатный 302 на пустую корзину. Подробности в отчёте 4.4. |
+| 5.3 | 2026-12-30 | залито 3: local/lib/Santekhaqua/CatalogSort.php, local/php_interface/init.php, catalog/index.php (ssh-deploy.js, md5 сверен) | | 30.12.2026 в 10:42 МСК первая версия не прошла повторный просмотр. В 10:55 МСК опубликовано исправление. Сверены три файла, 300 пар, 14 подгрузок, пять публичных страниц на двух ширинах. Прямой доступ к классу даёт 403. Удалений нет. |
 
 ## Удалить с сервера
 

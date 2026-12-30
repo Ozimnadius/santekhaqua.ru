@@ -1,5 +1,8 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Каталог");
+
+(new \Santekhaqua\CatalogSort())->apply();
+
 $APPLICATION->IncludeComponent(
 	"bitrix:catalog", 
 	"main", 
@@ -105,7 +108,7 @@ $APPLICATION->IncludeComponent(
 			3 => "COLOR_REF",
 			4 => "",
 		),
-		"COMPARE_ELEMENT_SORT_FIELD" => "shows",
+		"COMPARE_ELEMENT_SORT_FIELD" => "sort",
 		"COMPARE_ELEMENT_SORT_ORDER" => "asc",
 		"DISPLAY_ELEMENT_SELECT_BOX" => "N",
 		"PRICE_CODE" => array(
@@ -127,7 +130,7 @@ $APPLICATION->IncludeComponent(
 		"SHOW_SECTION_LIST_PICTURES" => "Y",
 		"PAGE_ELEMENT_COUNT" => "20",
 		"LINE_ELEMENT_COUNT" => "4",
-		"ELEMENT_SORT_FIELD" => "SHOWS",
+		"ELEMENT_SORT_FIELD" => "SORT",
 		"ELEMENT_SORT_ORDER" => "asc",
 		"ELEMENT_SORT_FIELD2" => "sort",
 		"ELEMENT_SORT_ORDER2" => "asc",
@@ -277,7 +280,7 @@ $APPLICATION->IncludeComponent(
 		),
 		"LIST_OFFERS_LIMIT" => "10",
 		"SORT_BUTTONS" => array(
-			0 => "POPULARITY",
+			0 => "SORT",
 			1 => "NAME",
 			2 => "PRICE",
 		),
